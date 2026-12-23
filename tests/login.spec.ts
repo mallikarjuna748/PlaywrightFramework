@@ -1,9 +1,14 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/testFixtures';
 import { LoginPage } from '../pages/LoginPage';
+import { InventoryPage } from '../pages/InventoryPage';
 
-test('Verify Successful Login', async ({page})=>{
-    const loginpage = new LoginPage(page);
-    await loginpage.navigate();
-    await loginpage.login('standard_user','secret_sauce');
-    await expect(page).toHaveURL(/inventory.html/);
+test('Verify Successful Login', async ({loggedInPage})=>{
+    
+    await expect(loggedInPage).toHaveURL(/inventory.html/);
+})
+
+test('Verify Inventory',async ({loggedInPage})=>{
+    const inventoryPage = new InventoryPage(loggedInPage);
+    await inventoryPage.verifyInventoryPage();
+    await expect(inventoryPage.inventoryItems).toHaveCount(6);
 })
