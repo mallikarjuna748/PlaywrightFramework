@@ -1,5 +1,7 @@
 import { test as base, expect, Page } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
+import users from '../test-data/users.json';
+
 
 type MyFixtures = {
     loggedInPage: Page;
@@ -17,8 +19,8 @@ export const test = base.extend<MyFixtures>({
 
         // Perform login
         await loginPage.login(
-            'standard_user',
-            'secret_sauce'
+            users.standardUser.username,
+            users.standardUser.password
         );
 
         // Provide logged-in page to test
